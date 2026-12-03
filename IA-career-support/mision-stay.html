@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Misión STAY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Inter:wght@400;600;700&family=Anton&family=Space+Grotesk:wght@400;500;700&family=Permanent+Marker&family=JetBrains+Mono&display=swap">
+<style>
+/* ===== Temas ===== */
+:root,[data-theme="meovv"]{
+  --bg:#0B0B0F;--card:#14141A;--card2:#17171E;--line:#2A2A33;--ink:#F5F5F7;--muted:#A6A8B3;
+  --acc:#FF3EA5;--acc-ink:#0B0B0F;--acc-text:#FF6FBF;--paper:#F5F5F7;--paper-ink:#0B0B0F;--paper-muted:#4A4C57;
+  --display:"Big Shoulders Display",Impact,sans-serif;--body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--hand:var(--display);
+  --stripe1:#24242D;--stripe2:#1C1C24;color-scheme:dark;
+}
+[data-theme="skz"]{
+  --bg:#120707;--card:#1E0C0C;--card2:#2A1414;--line:#3A1C1C;--ink:#F2E9DC;--muted:#CFC4B4;
+  --acc:#E8202A;--acc-ink:#FFFFFF;--acc-text:#FF6B70;--paper:#F2E9DC;--paper-ink:#120707;--paper-muted:#5A4A44;
+  --display:Anton,Impact,sans-serif;--body:"Space Grotesk",system-ui,sans-serif;--hand:"Permanent Marker",cursive;
+  --stripe1:#2A1414;--stripe2:#241010;
+}
+[data-theme="plata"]{
+  --bg:#0B0B0F;--card:#15161C;--card2:#1A1B22;--line:#30323D;--ink:#F5F5F7;--muted:#B0B3C0;
+  --acc:#D9DCE6;--acc-ink:#0B0B0F;--acc-text:#E8EAF0;--paper:#E9EBF2;--paper-ink:#0B0B0F;--paper-muted:#4A4C57;
+  --display:"Big Shoulders Display",Impact,sans-serif;--body:Inter,system-ui,sans-serif;--hand:var(--display);
+  --stripe1:#24252E;--stripe2:#1C1D25;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--body);min-height:100vh;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+body.lock{overflow:hidden}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:900;line-height:.95;letter-spacing:.01em}
+[data-theme="skz"] h1,[data-theme="skz"] h2,[data-theme="skz"] h3{font-weight:400}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--acc-text)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:10px}
+.muted{color:var(--muted)}
+.app{max-width:520px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:0 20px}
+
+/* Hoy */
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:18px}
+.brand{font-family:var(--display);font-weight:900;font-size:22px;letter-spacing:.08em}
+.ib{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card2);display:grid;place-items:center;flex:none;padding:0}
+.ib svg{width:18px;height:18px}
+.kick{font-size:12px;letter-spacing:.2em;color:var(--muted);font-weight:700;text-transform:uppercase}
+.era{padding-top:14px}
+.era h1{font-size:clamp(56px,16vw,88px);margin-top:2px}
+.era h1 span{color:var(--acc)}
+.sticks{display:flex;gap:5px;margin-top:12px}
+.stick{flex:1;height:26px;border-radius:4px;border:1.5px dashed var(--line)}
+.stick.on{border:0;background:var(--acc);box-shadow:0 0 10px var(--acc);animation:pulse 2.4s ease-in-out infinite}
+.stick.on:nth-child(3n){animation-delay:.6s}.stick.on:nth-child(3n+1){animation-delay:1.2s}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+.today{margin-top:14px;padding:20px;border-radius:22px;background:var(--paper);color:var(--paper-ink)}
+.today .row{display:flex;justify-content:space-between;align-items:center}
+.today .k{font-size:12px;font-weight:700;letter-spacing:.14em}
+.chip{font-size:12px;font-weight:600;background:var(--paper-ink);color:var(--paper);border-radius:999px;padding:3px 10px}
+.today p.m{margin:10px 0 2px;font-size:22px;line-height:1.25;font-weight:600}
+.today .meta{margin:0;font-size:13px;color:var(--paper-muted)}
+.big{margin-top:16px;width:100%;min-height:60px;border:0;border-radius:999px;background:var(--paper-ink);color:var(--paper);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:18px}
+.big svg{width:22px;height:22px}
+.links{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.lk{min-height:44px;padding:0 16px;border:0;background:transparent;color:inherit;font-weight:600;font-size:15px;text-decoration:underline}
+.strip{margin-top:12px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14px;color:var(--muted)}
+.dots{display:flex;gap:6px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
+.dots i.on{background:var(--acc);border-color:var(--acc)}
+.no{margin:6px 0 0;min-height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--muted);font-size:14px;text-decoration:underline}
+.dock{margin-top:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px 0 18px}
+.dk{position:relative;min-height:64px;border-radius:16px;background:var(--card2);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:600}
+.dk svg{width:24px;height:24px}
+.dk.hot{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+.dk .bd{position:absolute;top:-6px;right:-4px;min-width:22px;height:22px;border-radius:11px;background:var(--paper);color:var(--paper-ink);display:grid;place-items:center;font-size:12px;font-weight:700}
+
+/* Paneles */
+.ov{position:fixed;inset:0;z-index:20;background:rgba(5,5,8,.78);display:none}
+.ov.show{display:flex;align-items:flex-end;justify-content:center}
+.panel{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);color:var(--ink);display:flex;flex-direction:column;outline:none;overflow:hidden}
+.panel.sheet{height:calc(100dvh - 60px);border-radius:28px 28px 0 0;animation:up .3s ease-out}
+.panel.dialog,.panel.full{border-radius:26px;max-height:calc(100dvh - 32px);margin:0;width:calc(100% - 32px);max-width:440px;animation:pop .25s ease-out}
+.panel.dialog>.dlg,.panel.full>.dlg{overflow:auto;flex:1;min-height:0}
+.panel.full{background:radial-gradient(500px 340px at 50% 12%,color-mix(in srgb,var(--acc) 22%,var(--bg)),var(--bg) 70%)}
+.ov.show[data-k="dialog"],.ov.show[data-k="full"]{align-items:center}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:900px){
+  .ov.show{align-items:center}
+  .panel.sheet{height:auto;max-height:calc(100dvh - 80px);border-radius:28px;max-width:720px;min-height:420px}
+}
+.ph{display:flex;align-items:center;gap:10px;padding:14px 16px 4px 20px}
+.ph h2{flex:1;font-size:36px}
+.pbody{overflow:auto;flex:1;padding:6px 20px 16px}
+.pfoot{padding:12px 20px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.dlg{padding:26px 22px 20px;text-align:center;overflow:auto}
+.dlg h2{font-size:42px;margin-top:10px}
+.dlg p{margin:10px 0 0}
+.btn{border:0;border-radius:999px;min-height:56px;padding:0 22px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:17px;width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.txt{min-height:44px;border:0;background:none;color:var(--muted);font-size:14px;font-weight:600;text-decoration:underline;width:100%}
+.pill{border:0;border-radius:999px;min-height:44px;padding:0 18px;background:transparent;border:1px solid var(--line);color:var(--muted);font-weight:600;font-size:14px}
+.pill[aria-pressed="true"],.pill[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:700}
+.pill:disabled{opacity:.4;border-style:dashed;cursor:not-allowed}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:6px 20px 2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs .pill{flex:none;min-width:52px}
+.list{list-style:none;margin:0;padding:0}
+.rowb{width:100%;min-height:64px;display:flex;align-items:center;gap:14px;padding:0 6px;border:0;border-top:1px solid var(--line);background:transparent;text-align:left;font-weight:600;font-size:16px}
+.rowb .ic{width:40px;height:40px;border-radius:12px;background:var(--card2);display:grid;place-items:center;flex:none;color:var(--acc-text)}
+.rowb .ic svg{width:20px;height:20px}
+.rowb .tx{flex:1}
+.rowb small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.bg{min-width:28px;height:24px;padding:0 8px;border-radius:12px;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--card2);color:var(--ink)}
+.bg.hot{background:var(--acc);color:var(--acc-ink)}
+.mrow{display:flex;align-items:center;gap:14px;padding:12px 6px;min-height:60px;border-top:1px solid var(--line);cursor:pointer}
+.mrow input{width:28px;height:28px;accent-color:var(--acc);flex:none;margin:0}
+.mrow .t{flex:1;font-size:15px;line-height:1.3}
+.mrow.on .t{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--acc)}
+.mrow .mn{font-size:12px;color:var(--acc-text);white-space:nowrap}
+.sect{padding:12px 6px 4px}
+.weeks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;padding-top:6px}
+.week{padding:12px;border-radius:12px;min-height:66px;border:1px dashed var(--line);background:none;text-align:left;color:var(--muted)}
+.week span{font-size:11px;font-weight:700;letter-spacing:.12em;display:block}
+.week b{display:block;font-size:14px;margin-top:4px}
+.week.done{border:1px solid var(--acc);background:var(--card2);color:var(--ink)}
+.week.now{border:0;background:var(--acc);color:var(--acc-ink)}
+.week:disabled{cursor:not-allowed}
+
+/* Photocards */
+.pcgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (min-width:700px){.pcgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.pc{display:flex;flex-direction:column;gap:5px;background:none;border:0;padding:0;text-align:left;color:var(--ink)}
+.pc .fr{aspect-ratio:2/3;border-radius:12px;padding:4px;width:100%}
+.pc .ph2{width:100%;height:100%;border-radius:8px;overflow:hidden;background:repeating-linear-gradient(45deg,var(--stripe1) 0 8px,var(--stripe2) 8px 16px);display:grid;place-items:center}
+.pc img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .nm{font-size:13px;font-weight:700;line-height:1.1}
+.pc .rr{font-size:10px;font-weight:700;letter-spacing:.08em}
+.pc.miss .fr{border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--line)}
+.fr.normal{background:#C9CCD6}.fr.brillante{background:#9B8CFF;box-shadow:0 0 16px rgba(155,140,255,.45)}
+.fr.bias{background:#FFC857;box-shadow:0 0 18px rgba(255,200,87,.6)}
+.rr.normal{color:#C9CCD6}.rr.brillante{color:#B9A8FF}.rr.bias{color:#FFC857}
+.fallback{font-family:var(--display);font-weight:900;font-size:34px;color:var(--muted)}
+.bigcard{width:min(260px,70vw);aspect-ratio:2/3;margin:12px auto 0;border-radius:16px;padding:7px}
+.bigcard .ph2{width:100%;height:100%;border-radius:10px;overflow:hidden;background:repeating-linear-gradient(45deg,var(--stripe1) 0 12px,var(--stripe2) 12px 24px);display:grid;place-items:center}
+.bigcard img{width:100%;height:100%;object-fit:cover}
+.back{width:100%;height:100%;border-radius:10px;background:var(--paper);color:var(--paper-ink);padding:14px;display:flex;flex-direction:column;gap:8px;text-align:left;overflow:auto}
+.back h3{font-size:24px}
+.code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:12px;line-height:1.5;background:var(--paper-ink);color:var(--paper);border-radius:8px;padding:10px;white-space:pre-wrap}
+.reveal{display:flex;gap:12px;justify-content:center;margin-top:14px}
+.reveal .pc{width:150px;animation:rise .6s ease-out both}
+.reveal .pc:nth-child(2){animation-delay:.25s}
+@keyframes rise{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}
+.spin{width:100px;height:100px;margin:4px auto 0;border-radius:50%;background:var(--card2);border:2px solid var(--acc);display:grid;place-items:center;animation:spin 6s linear infinite}
+.spin i{width:20px;height:20px;border-radius:50%;background:var(--acc)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stk{width:14px;height:52px;margin:0 auto;border-radius:7px;background:var(--acc);box-shadow:0 0 22px var(--acc)}
+
+/* Cartas, cupones, tracks */
+.letter{border-radius:16px;padding:16px;border:1px solid var(--line);background:var(--card2);margin-top:10px}
+.letter.open{background:var(--paper);color:var(--paper-ink);border-color:var(--paper)}
+.letter h3{font-size:22px;margin-bottom:8px}
+.letter p{margin:0}
+.coupon{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px dashed #FFC857;border-radius:16px;padding:14px 16px;margin-top:10px}
+.coupon.lock{opacity:.55;border-color:var(--line)}
+.coupon.used span{text-decoration:line-through;opacity:.7}
+.coupon .btn{width:auto;min-height:44px;font-size:14px}
+.trk{display:flex;align-items:center;gap:10px;padding:8px 4px;border-top:1px solid var(--line);min-height:60px}
+.trk .n{width:30px;font-family:var(--display);font-weight:900;font-size:20px;color:var(--acc-text)}
+.trk.lock .n,.trk.lock .tt{color:var(--muted)}
+.trk .tt{font-weight:700}
+.trk small{display:block;color:var(--muted);font-size:12px}
+.play{width:44px;height:44px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;flex:none;border:0;padding:0}
+.play svg{width:16px;height:16px}
+.mini{min-height:44px;padding:0 6px;border:0;background:none;color:var(--acc-text);font-size:12px;font-weight:700;text-decoration:underline;max-width:78px;line-height:1.1}
+.lockic{width:44px;height:44px;display:grid;place-items:center;color:var(--muted);flex:none}
+.now{display:flex;align-items:center;gap:10px;padding:10px 14px;margin:6px 0 8px;border-radius:14px;background:var(--card2);border:1px solid var(--acc);font-size:14px}
+.field{width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--ink);padding:0 14px;font:inherit;margin-top:12px}
+.thumb{width:130px;aspect-ratio:2/3;object-fit:cover;border-radius:12px;margin:10px auto 0;display:block;border:3px solid var(--acc)}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0));transform:translateX(-50%) translateY(20px);background:var(--card2);border:1px solid var(--acc);border-radius:999px;padding:10px 20px;opacity:0;transition:.3s;z-index:40;pointer-events:none;max-width:92vw;text-align:center;font-size:14px}
+.toast.show{opacity:1;transform:translateX(-50%)}
+.conf{position:fixed;top:-14px;width:9px;height:14px;z-index:50;pointer-events:none;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.7}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.conf{display:none}}
+</style>
+</head>
+<body data-theme="meovv">
+<div class="app" id="app"></div>
+<div class="ov" id="ov"><div class="panel" id="panel" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<input type="file" id="upFile" accept="image/*" hidden>
+<input type="file" id="audFile" accept="audio/*" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =====================================================================
+   EDITA AQUÍ
+   ===================================================================== */
+
+/* Cartas tuyas: se abren al llegar a cada era (at = pasos necesarios). */
+const ERAS=[
+  {at:0, name:"Trainee", sub:"Empieza el entrenamiento", letter:{t:"Antes de empezar", m:"Esto no es una exigencia ni una evaluación. Nadie te va a pedir cuentas aquí, ni siquiera yo. Te veo agotada con la búsqueda de trabajo y quería darte algo que fuera solo tuyo: tus grupos, tu ritmo y cero presión. Úsalo cuando te apetezca y olvídalo cuando no. Y si un día solo quieres descansar, hay un botón para eso. Te quiero."}},
+  {at:5, name:"Pre-debut", sub:"Ya se nota el esfuerzo", letter:{t:"Primer lightstick", m:"Cinco pasos. No te lo digo para que corras, sino para que lo veas: lo que haces cuenta aunque nadie conteste. Que una empresa no responda no dice nada de lo que vales; solo dice que todavía no te ha visto. Yo sí te veo."}},
+  {at:15, name:"Debut", sub:"Sales al escenario", letter:{t:"Debut", m:"Quince pasos. Llevas semanas currándotelo y casi nadie lo nota, pero yo sí. Elegiste el desarrollo web porque te gustaba, y esa curiosidad sigue ahí aunque la búsqueda de trabajo la cubra a veces. Ya has vencido lo más difícil, que es seguir intentándolo. Tengo mucho orgullo de ti."}},
+  {at:35, name:"Comeback", sub:"Más fuerte que antes", letter:{t:"Comeback", m:"Treinta y cinco pasos. Mira dónde estabas el primer día: ahora tienes más proyectos, más práctica con entrevistas, y has aguantado rechazos sin dejar de intentarlo. Un comeback de verdad no es el que llega sin caídas, sino el que vuelve después de ellas. Es el tuyo."}},
+  {at:60, name:"World Tour", sub:"Has llegado al final del álbum", letter:{t:"World Tour", m:"Has llegado al final del álbum, y no por casualidad: lo has hecho tú, semana a semana. Pase lo que pase con las ofertas, yo sigo creyendo en ti, hoy igual que el primer día. Y lo que venga después lo vamos a planear juntos. Gracias por no rendirte. Te quiero."}}
+];
+
+/* Cupones reales tuyos. era = índice de ERAS en el que se desbloquean. */
+const COUPONS=[
+  {era:1, t:"Cupón: una tarde sin hablar de trabajo, con el plan que tú elijas"},
+  {era:2, t:"Cupón: cena donde tú quieras, invito yo"},
+  {era:3, t:"Cupón: tarde de K-pop, tú eliges los videoclips, el concierto o la playlist y yo me apunto sin quejarme"},
+  {era:4, t:"Cupón premio gordo: un álbum físico o merch de MEOVV o Stray Kids, el que tú elijas"}
+];
+
+/* Mensaje que aparece detrás de las cartas bias (las que marques como Gawon). */
+const BIAS_MSG="Sabía que acabarías girando esta carta. Que nada te quite las ganas de lo que te gusta, ni de bailar, ni de esto. Estoy aquí contigo.";
+const BIAS_NAME="Gawon";
+
+/* Photocards de MEOVV. Rellena m con el nombre de quien sale en cada foto.
+   Si pones "Gawon", esa carta pasa a ser BIAS (dorada y la más rara).
+   r puede ser "normal" o "brillante". */
+const PC_DIR="images/MEOVV/";
+const PHOTOCARDS=[
+  {f:"0adbe8267f57e7c73d35c687c2594587.jpg", m:"", r:"normal"},
+  {f:"2bed07ad5f4f7225546d8da213d20f91.jpg", m:"", r:"normal"},
+  {f:"508bf3c1ad9590b240fd0467751f57c4.jpg", m:"", r:"brillante"},
+  {f:"528e88b20d29f47c72adecddf7f7d4b8.jpg", m:"", r:"normal"},
+  {f:"5d1c26841f98cb4c6b4562416561871e.jpg", m:"", r:"normal"},
+  {f:"6109c628c7f029323392d9ee4495c73d.jpg", m:"", r:"normal"},
+  {f:"62bac7d1b4393b3479f3f81c021be1ce.jpg", m:"", r:"brillante"},
+  {f:"69120c900f5ab271e18984eaf2188d77.jpg", m:"", r:"normal"},
+  {f:"69a8ab73c3c86f4c1d9d998bf0a026fe.jpg", m:"", r:"normal"},
+  {f:"6fc7194dee5a80798542ce56438f6c00.jpg", m:"", r:"normal"},
+  {f:"7664dfcddaa48df3db6509c78d09e79c.jpg", m:"", r:"brillante"},
+  {f:"7bc85eaabe1ebc3920083a5125aa09c1.jpg", m:"", r:"normal"},
+  {f:"98252168cea3aaacf2423ed38f385d6d.jpg", m:"", r:"normal"},
+  {f:"a5221fbc8e49c3bf7dc0ee7b8a014159.jpg", m:"", r:"normal"},
+  {f:"b25817ebc45592280fb21b47ce614f0b.jpg", m:"", r:"brillante"},
+  {f:"b5e173be4dccb8dae33910babe132360.jpg", m:"", r:"normal"},
+  {f:"cbacad1953634830ff1cb97f7853213a.jpg", m:"", r:"normal"},
+  {f:"d3849124671a7221b5bad9f41a91f48b.jpg", m:"", r:"brillante"},
+  {f:"f9753d198cb2eca579d9ad2048c2fb2e.jpg", m:"", r:"normal"}
+];
+
+/* Ritmo: recompensas máximas al día, pasos por álbum, álbumes que se abren al día. */
+const DAILY_REWARDS=3, STEPS_PER_ALBUM=3, ALBUMS_PER_DAY=1;
+
+/* =====================================================================
+   CONTENIDO: 12 semanas, un mini álbum nuevo cada 7 días
+   pista: b buscar · p portfolio · d dev · i IA · c cuidarme
+   ===================================================================== */
+const PISTAS={b:"Buscar escenario",p:"Portfolio",d:"Entrenamiento dev",i:"Desarrollo con IA",c:"Cuidarme"};
+const WEEKS=[
+ {t:"Primer ensayo",m:[
+  ["b","Apunta 3 tipos de puesto que te apetezcan (frontend, maquetación, web...)",10],
+  ["b","Abre tu CV y marca 3 cosas que te gustan de él",10],
+  ["b","Guarda 3 ofertas que te llamen la atención, aunque no cumplas todo",15],
+  ["p","Haz una lista de tus proyectos web, aunque sean de clase",15],
+  ["i","Pide a una IA que te explique qué suele pedirse a una persona junior de frontend",10],
+  ["c","Escucha tu canción favorita y apunta 1 cosa que hiciste bien esta semana",5]]},
+ {t:"Tu historia",m:[
+  ["b","Escribe 5 frases para responder a «háblame de ti»",15],
+  ["b","Actualiza el titular de tu LinkedIn: qué haces y con qué tecnologías",10],
+  ["i","Pide a una IA que mejore tu titular de LinkedIn sin inventar nada",10],
+  ["p","Elige tu mejor proyecto y escribe en 3 frases qué problema resuelve",15],
+  ["d","Repasa HTML semántico: header, main, section, article y nav",15],
+  ["c","Da un paseo sin móvil",15]]},
+ {t:"Portfolio que brilla",m:[
+  ["p","Escribe un README claro para un proyecto, con 2 capturas",20,"readme"],
+  ["p","Comprueba que tu mejor proyecto se vea bien en el móvil",20],
+  ["d","Añade texto alternativo (alt) a las imágenes de un proyecto",10],
+  ["d","Pasa Lighthouse a un proyecto y arregla 1 cosa",15],
+  ["i","Pide a una IA que critique tu README como si fuera reclutadora",10],
+  ["b","Manda 1 solicitud, solo una",20,"sol"]]},
+ {t:"Git sin miedo",m:[
+  ["d","Crea una rama, haz un cambio pequeño y haz merge",20],
+  ["d","Haz 3 commits con mensajes claros",15],
+  ["i","Pide a una IA que te explique merge y rebase con un ejemplo",10],
+  ["p","Ordena tu GitHub: fija tus 3 mejores repositorios",15],
+  ["b","Guarda 3 ofertas nuevas",15],
+  ["c","Apunta 3 cosas que hiciste bien esta semana",10]]},
+ {t:"Hablo con IA",m:[
+  ["i","Pide a una IA una entrevista técnica de práctica de 5 preguntas",15,"iaent"],
+  ["i","Escribe un prompt con contexto, objetivo y restricciones, y compáralo con uno vago",15],
+  ["i","Pega un error de tu código y pide la causa, no solo el arreglo",10],
+  ["i","Pide a una IA una función pequeña y explica tú cada línea en voz alta",15],
+  ["b","Adapta tu CV a una oferta con ayuda de IA, revisando que todo sea verdad",20],
+  ["c","Pon una canción y muévete 5 minutos",5]]},
+ {t:"JavaScript diario",m:[
+  ["d","Un ejercicio de arrays con map y filter",15],
+  ["d","Haz un fetch a una API pública y muestra un dato en la página",20],
+  ["p","Añade un detalle interactivo pequeño a un proyecto",20],
+  ["i","Pide a una IA 3 ejercicios de JavaScript de nivel junior y haz uno",15],
+  ["b","Manda 1 solicitud",20,"sol"],
+  ["c","Habla con alguien de algo que no sea buscar trabajo",15]]},
+ {t:"En línea",m:[
+  ["p","Despliega una web en GitHub Pages o Netlify",20,"deploy"],
+  ["p","Comprueba todos los enlaces de tu portfolio",10],
+  ["b","Pon el enlace de tu portfolio en el CV y en LinkedIn",10],
+  ["d","Aprende en 10 minutos qué son un dominio y las DNS",10],
+  ["i","Pide a una IA que revise la accesibilidad de una de tus páginas",15],
+  ["c","Haz algo que te guste, sin culpa",15]]},
+ {t:"Red de contactos",m:[
+  ["b","Escribe un mensaje corto a una persona del sector",15],
+  ["b","Deja un comentario útil en una publicación de LinkedIn sobre desarrollo",10],
+  ["b","Busca un meetup o evento online de desarrollo web",15],
+  ["p","Comparte un proyecto tuyo en LinkedIn con 3 frases",20],
+  ["i","Pide a una IA un borrador de mensaje de contacto y reescríbelo a tu manera",10],
+  ["c","Escucha un álbum entero mientras ordenas tu escritorio",15]]},
+ {t:"Entrevista",m:[
+  ["b","Prepara 3 historias: un reto, un error y un logro",20],
+  ["b","Practica en voz alta tu «háblame de ti»",10],
+  ["b","Prepara 3 preguntas para hacerle tú a la empresa",10],
+  ["p","Explica en voz alta cómo funciona uno de tus proyectos",15],
+  ["i","Haz un simulacro de entrevista con IA y pide feedback",20,"iaent"],
+  ["c","Respira y apunta 3 cosas que ya sabes hacer",5]]},
+ {t:"React a mi ritmo",m:[
+  ["d","Lee qué son los componentes y las props",15],
+  ["d","Crea un componente pequeño: una tarjeta",20],
+  ["d","Usa useState para hacer un contador",15],
+  ["d","Lee un componente ajeno y escribe qué hace",15],
+  ["i","Pide a una IA que te explique un hook con un ejemplo de K-pop",10],
+  ["b","Manda 1 solicitud",20,"sol"]]},
+ {t:"Proyecto propio",m:[
+  ["p","Elige una idea pequeña (un fan site, una lista de canciones...) y escribe qué hará",15],
+  ["p","Haz la estructura HTML",20],
+  ["p","Dale estilo con CSS",20],
+  ["i","Usa una IA para un trozo que no sepas y apunta qué has aprendido",20],
+  ["p","Súbelo a GitHub con su README",15,"readme"],
+  ["c","Enséñaselo a alguien y celébralo",10]]},
+ {t:"World Tour",m:[
+  ["b","Repasa tu CV con todo lo nuevo de estos meses",20],
+  ["p","Añade el proyecto nuevo a tu portfolio",20],
+  ["b","Manda 2 solicitudes",20,"sol"],
+  ["b","Cuenta en LinkedIn lo que has aprendido en estos meses",20],
+  ["i","Haz una última entrevista de práctica con IA",20,"iaent"],
+  ["c","Escribe una carta a tu yo de hace 3 meses",15]]}
+];
+const MISSIONS=WEEKS.flatMap((w,wi)=>w.m.map((x,mi)=>({id:"w"+(wi+1)+"m"+(mi+1),week:wi,p:x[0],text:x[1],min:x[2],tag:x[3]||""})));
+
+/* Poder de cada photocard (detrás de la carta). Se asignan por orden. */
+const POWERS=[
+ {k:"Prompt de IA",t:"Entrevista de práctica",code:"Actúa como entrevistador técnico para un puesto de desarrolladora web junior. Hazme 5 preguntas, de una en una, sobre HTML, CSS y JavaScript. Tras cada respuesta, dime qué estuvo bien y qué mejorar, con un ejemplo."},
+ {k:"Consejo",t:"No necesitas cumplirlo todo",b:"Los requisitos de una oferta son una lista de deseos. Si cumples más o menos la mitad y el puesto te gusta, manda la solicitud."},
+ {k:"Reto dev · 10 min",t:"Botón accesible",b:"Haz un botón con un :focus-visible bien visible y comprueba que se puede usar solo con el teclado (Tab y Enter)."},
+ {k:"Prompt de IA",t:"Revisar tu CV sin inventar",code:"Te paso mi CV. Sugiere mejoras de redacción para un puesto de desarrolladora web junior. No añadas experiencia, tecnologías ni logros que no aparezcan. Marca con [?] lo que no tengas claro."},
+ {k:"Consejo",t:"Logros, no tareas",b:"En el CV, cambia «hice una web» por qué conseguiste: «Web responsive para X con HTML, CSS y JS, desplegada en Netlify»."},
+ {k:"Reto dev · 10 min",t:"Centrar con grid",b:"Centra una tarjeta en la pantalla primero con display:grid y place-items:center, y luego con flexbox."},
+ {k:"Prompt de IA",t:"Entender un error",code:"Tengo este error y este código. Antes de darme la solución, explícame con palabras sencillas por qué ocurre. Después dame el arreglo y dime cómo evitarlo la próxima vez."},
+ {k:"Consejo",t:"Método STAR",b:"En una entrevista, cuenta tus historias así: Situación, Tarea, Acción y Resultado. Dos o tres frases por cada parte."},
+ {k:"Reto dev · 10 min",t:"Un fetch pequeño",b:"Haz un fetch a una API pública gratuita y muestra un dato en la página. Añade un mensaje si falla."},
+ {k:"Prompt de IA",t:"Ejercicios a tu nivel",code:"Dame 3 ejercicios cortos de JavaScript de nivel junior sobre arrays. No me des la solución hasta que te la pida. Si me atasco, dame primero una pista."},
+ {k:"Consejo",t:"Seguimiento amable",b:"Si a la semana de mandar una solicitud no sabes nada, un mensaje corto y educado preguntando por el proceso está bien visto."},
+ {k:"Reto dev · 10 min",t:"Móvil primero",b:"Escribe una media query que cambie un layout de 3 columnas a 1 por debajo de 600px."},
+ {k:"Prompt de IA",t:"Revisar accesibilidad",code:"Revisa este HTML y CSS pensando en accesibilidad: contraste, etiquetas, orden del foco y textos alternativos. Dame una lista priorizada de cambios y explica por qué importa cada uno."},
+ {k:"Consejo",t:"Menos es más",b:"Tres proyectos bien explicados en tu portfolio valen más que diez a medias. Elige los que mejor te representen."},
+ {k:"Reto dev · 10 min",t:"README en 5 partes",b:"Qué es, captura, tecnologías, cómo ejecutarlo y qué aprendiste. Escríbelo para un proyecto."},
+ {k:"Prompt de IA",t:"Mensaje de contacto",code:"Ayúdame a escribir un mensaje corto y natural para una persona que trabaja como desarrolladora web. Quiero preguntarle cómo empezó, sin pedirle trabajo directamente. Máximo 4 frases."},
+ {k:"Consejo",t:"«No lo sé» está bien",b:"Si en una entrevista no sabes algo, di cómo lo buscarías o cómo lo resolverías. Eso dice mucho de ti."},
+ {k:"Reto dev · 10 min",t:"map en vez de bucle",b:"Toma un bucle for que construya una lista y conviértelo en un .map(). Explica en voz alta la diferencia."},
+ {k:"Consejo",t:"Titular que se entienda",b:"En LinkedIn: «Desarrolladora web junior · HTML, CSS, JavaScript, React». Claro y con palabras que buscan los reclutadores."}
+];
+
+/* Álbum digital: tracks = tus hitos */
+const TRACKS=[
+ {t:"Primer ensayo", c:"Registra tu primer ensayo", ok:()=>S.reh>0},
+ {t:"Primera solicitud", c:"Manda tu primera solicitud desde una misión", ok:()=>tagDone("sol")},
+ {t:"README brillante", c:"Escribe un README con capturas", ok:()=>tagDone("readme")},
+ {t:"Hablo con IA", c:"Haz una entrevista de práctica con IA", ok:()=>tagDone("iaent")},
+ {t:"En línea", c:"Despliega tu primera web", ok:()=>tagDone("deploy")},
+ {t:"Fancall", c:"Te llaman para una entrevista", ok:()=>!!S.fancall},
+ {t:"Set completo", c:"Consigue todas las photocards de MEOVV", ok:()=>ownedBase()===PHOTOCARDS.length},
+ {t:"Track oculto", c:"Desbloquea los otros 7 tracks", ok:()=>TRACKS.slice(0,7).every(x=>x.ok())}
+];
+
+/* Música de cada track. Cada botón abre YouTube con la búsqueda exacta de esa canción o álbum
+   (el primer resultado suele ser el oficial). Cámbialas por las que más le gusten.
+   [texto que se ve, búsqueda]. El grupo depende del tema activo (MEOVV o SKZ). */
+const MUSIC={
+ meovv:[["MEOW","MEOVV MEOW"],["HANDS UP","MEOVV HANDS UP"],["DROP TOP","MEOVV DROP TOP"],["LIT RIGHT NOW","MEOVV LIT RIGHT NOW"],
+        ["TOXIC","MEOVV TOXIC"],["BODY","MEOVV BODY"],["Álbum: MY EYES OPEN VVIDE","MEOVV MY EYES OPEN VVIDE full album"],["Todo MEOVV","MEOVV"]],
+ skz:[["I am NOT (álbum)","Stray Kids I am NOT full album"],["God's Menu","Stray Kids God's Menu"],["S-Class","Stray Kids S-Class"],["MANIAC","Stray Kids MANIAC"],
+      ["Chk Chk Boom","Stray Kids Chk Chk Boom"],["LALALALA","Stray Kids LALALALA"],["Álbum: MAXIDENT","Stray Kids MAXIDENT full album"],["Todo Stray Kids","Stray Kids"]]
+};
+const ytURL=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+
+const REST_MSGS=["Descansar también es avanzar. Hoy no hace falta hacer nada más.","Hasta los idols tienen días libres. Tu lightstick sigue encendido.","Esto no resta nada. Cuando te apetezca, vuelves.","Hoy cuidas de ti. Mañana o pasado, lo que salga estará bien."];
+const REH_MSGS=["Otro ensayo en el bolsillo. Esto es parte del camino.","Los grupos que debutan ensayan muchísimo más que esto.","Esto no dice nada sobre tu valor, solo suma experiencia."];
+
+
+
+/* =====================================================================
+   ESTADO
+   ===================================================================== */
+const KEY="mision-stay-v2", OLD="mision-stay-v1", DAY=864e5;
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const fresh=()=>({v:2,start:today(),done:{},rewarded:{},reh:0,bonus:0,day:{d:today(),rewards:0,opened:0},prog:0,albums:1,special:0,cards:{},recent:[],coupons:{},theme:"meovv",fancall:false,seenEra:0,seenTracks:{},welcomed:false,names:{}});
+let S=fresh();
+try{
+  const r=localStorage.getItem(KEY);
+  if(r)S=Object.assign(fresh(),JSON.parse(r));
+  else{const o=localStorage.getItem(OLD);
+    if(o){const v=JSON.parse(o);S.bonus=Object.keys(v.done||{}).length;S.reh=v.reh||0;
+      Object.keys(v.coupons||{}).forEach(k=>{if(v.coupons[k])S.coupons[k]=true});}}
+}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+S.seenEra=Math.max(S.seenEra,eraIndex(steps()));
+let todayId=null;
+let ui={panel:null,week:0,tab:"meovv",from:null,card:0,flip:false,reveal:null,info:null,pendingImg:null,last:null};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function rollDay(){if(S.day.d!==today())S.day={d:today(),rewards:0,opened:0}}
+function weekNow(){
+  const q=new URLSearchParams(location.search).get("semana");
+  if(q&&+q>=1)return Math.min(11,+q-1);
+  const w=Math.floor((new Date(today())-new Date(S.start))/(7*DAY));
+  return Math.max(0,Math.min(11,w));
+}
+function daysToNext(){const d=Math.round((new Date(today())-new Date(S.start))/DAY);return 7-(d%7)}
+function steps(){return Object.keys(S.done).length+S.reh+S.bonus}
+function eraIndex(n){let k=0;ERAS.forEach((e,i)=>{if(n>=e.at)k=i});return k}
+function tagDone(t){return MISSIONS.some(m=>m.tag===t&&S.done[m.id])}
+let CUSTOM=[],AUDIO={};
+function ALL(){return PHOTOCARDS.map(c=>({...c,m:(S.names&&S.names[c.f])||c.m})).concat(CUSTOM.map(u=>({f:u.id,m:u.name,r:"normal",url:u.data,custom:true})))}
+function owned(){return ALL().filter(c=>S.cards[c.f]).length}
+function ownedBase(){return PHOTOCARDS.filter(c=>S.cards[c.f]).length}
+function rarity(c){return c.m&&c.m.trim().toLowerCase()===BIAS_NAME.toLowerCase()?"bias":(c.r==="brillante"?"brillante":"normal")}
+const RLABEL={normal:"NORMAL",brillante:"BRILLANTE",bias:"BIAS ★"};
+function cardName(c,i){return c.m&&c.m.trim()?c.m.trim():"MEOVV #"+String(i+1).padStart(2,"0")}
+function dupes(){return ALL().reduce((a,c)=>a+Math.max(0,(S.cards[c.f]||0)-1),0)}
+function available(){const w=weekNow();return MISSIONS.filter(m=>m.week<=w)}
+function themeOk(t){return t==="meovv"||(t==="skz"&&steps()>=5)||(t==="plata"&&ownedBase()===PHOTOCARDS.length)}
+function grp(){return document.body.dataset.theme==="skz"?"skz":"meovv"}
+function pendingAlbums(){return S.albums+S.special}
+function canOpen(){rollDay();return pendingAlbums()>0&&S.day.opened<ALBUMS_PER_DAY}
+
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("show"),3400)}
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const cs=getComputedStyle(document.body),cols=[cs.getPropertyValue("--acc"),"#FFC857","#9B8CFF","#F5F5F7"];
+  for(let i=0;i<28;i++){const s=document.createElement("i");s.className="conf";s.style.left=Math.random()*100+"vw";
+    s.style.background=cols[i%cols.length];s.style.animationDelay=Math.random()*.4+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),2300)}
+}
+
+/* =====================================================================
+   ARCHIVOS PROPIOS: fotos y canciones (IndexedDB, solo en este navegador)
+   ===================================================================== */
+const DB={
+  open(){return new Promise((ok,ko)=>{const r=indexedDB.open("mision-stay-fotos",2);
+    r.onupgradeneeded=()=>{const d=r.result;
+      if(!d.objectStoreNames.contains("cards"))d.createObjectStore("cards",{keyPath:"id"});
+      if(!d.objectStoreNames.contains("audio"))d.createObjectStore("audio",{keyPath:"id"})};
+    r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)})},
+  async run(store,mode,fn){const db=await DB.open();return new Promise((ok,ko)=>{const tx=db.transaction(store,mode);const q=fn(tx.objectStore(store));
+    tx.oncomplete=()=>ok(q&&q.result);tx.onerror=()=>ko(tx.error)})},
+  all(s){return DB.run(s,"readonly",o=>o.getAll())},
+  get(s,id){return DB.run(s,"readonly",o=>o.get(id))},
+  put(s,x){return DB.run(s,"readwrite",o=>o.put(x))},
+  del(s,id){return DB.run(s,"readwrite",o=>o.delete(id))}
+};
+function shrink(file,maxW=480){
+  return new Promise((ok,ko)=>{const u=URL.createObjectURL(file),im=new Image();
+    im.onload=()=>{const k=Math.min(1,maxW/im.width),c=document.createElement("canvas");
+      c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.85))};
+    im.onerror=()=>{URL.revokeObjectURL(u);ko(new Error("img"))};im.src=u})
+}
+async function saveCustom(){
+  const name=($("#upName")&&$("#upName").value||"").trim();
+  if(!name){toast("Ponle un nombre a la photocard.");$("#upName").focus();return}
+  try{
+    const card={id:"u"+Date.now(),name,data:ui.pendingImg};
+    await DB.put("cards",card);CUSTOM.push(card);ui.pendingImg=null;
+    openPanel("binder");toast("«"+name+"» añadida. Puede salir en cualquier álbum.");
+  }catch(e){toast("No se pudo guardar la foto en este navegador.")}
+}
+async function saveName(){
+  const v=($("#rnName").value||"").trim(),c=ALL()[ui.card];if(!c)return;
+  if(c.custom){const u=CUSTOM.find(x=>x.id===c.f);if(u){if(!v){toast("Pon un nombre.");return}u.name=v;try{await DB.put("cards",u)}catch(e){}}}
+  else{if(v)S.names[c.f]=v;else delete S.names[c.f];save()}
+  ui.rn=false;render();toast(v?"Nombre guardado.":"Nombre quitado.");
+}
+async function removeCustom(id){
+  try{await DB.del("cards",id)}catch(e){}
+  CUSTOM=CUSTOM.filter(u=>u.id!==id);delete S.cards[id];S.recent=S.recent.filter(f=>f!==id);save();openPanel("binder");
+}
+/* Canciones: audioKey = grupo:índice del track */
+const player=new Audio();let nowKey=null,nowURL=null;
+const akey=i=>grp()+":"+i;
+async function addAudio(file,i){
+  try{
+    const id=akey(i);await DB.put("audio",{id,name:file.name.replace(/\.[^.]+$/,""),blob:file});
+    AUDIO[id]=file.name.replace(/\.[^.]+$/,"");renderPanel();toast("Canción guardada en este navegador.");
+  }catch(e){toast("No se pudo guardar el archivo (¿mucho peso o ventana privada?).")}
+}
+async function removeAudio(i){
+  const id=akey(i);if(nowKey===id)stopAudio();
+  try{await DB.del("audio",id)}catch(e){}
+  delete AUDIO[id];renderPanel();
+}
+function stopAudio(){player.pause();if(nowURL)URL.revokeObjectURL(nowURL);nowURL=null;nowKey=null}
+async function toggleAudio(i){
+  const id=akey(i);
+  if(nowKey===id){stopAudio();renderPanel();return}
+  try{
+    const rec=await DB.get("audio",id);if(!rec)return;
+    stopAudio();nowURL=URL.createObjectURL(rec.blob);player.src=nowURL;nowKey=id;
+    await player.play();renderPanel();
+  }catch(e){stopAudio();renderPanel();toast("No se pudo reproducir ese archivo.")}
+}
+player.onended=()=>{stopAudio();renderPanel()};
+
+/* =====================================================================
+   ACCIONES
+   ===================================================================== */
+function reward(key){
+  rollDay();
+  if(S.rewarded[key])return {};
+  S.rewarded[key]=1;
+  if(S.day.rewards>=DAILY_REWARDS)return {capped:true};
+  S.day.rewards++;S.prog++;confetti();
+  if(S.prog>=STEPS_PER_ALBUM){S.prog=0;S.albums++;return {won:true}}
+  return {};
+}
+function after(){
+  const r={tracks:[]};
+  const e=eraIndex(steps());
+  if(e>S.seenEra){S.seenEra=e;S.special++;r.era=e}
+  TRACKS.forEach((t,i)=>{if(!S.seenTracks[i]&&t.ok()){S.seenTracks[i]=1;S.special++;r.tracks.push(i)}});
+  save();return r;
+}
+function stepDone(kind,id,on,quiet){
+  let rw={};
+  if(kind==="m"){
+    if(on){S.done[id]=today();rw=reward(id)}else delete S.done[id];
+    if(on&&id===todayId)pickToday();
+  }else{S.reh++;rw=reward("r"+S.reh)}
+  const af=after(),info=Object.assign({kind},rw,af);
+  if(!on&&kind==="m"){render();return}
+  const big=info.won||info.era!=null||info.tracks.length;
+  if(quiet&&!big){render();toast(info.capped?"Paso guardado. Las recompensas de hoy ya están completas.":(S.prog===0?"Paso hecho.":"Paso hecho. "+S.prog+" de "+STEPS_PER_ALBUM+" para el próximo álbum."));return}
+  ui.info=info;openPanel("done");
+}
+function pickToday(){
+  const free=available().filter(m=>!S.done[m.id]&&m.id!==todayId);
+  const cur=free.filter(m=>m.week===weekNow());
+  const pool=cur.length?cur:free;
+  todayId=pool.length?pool[Math.floor(Math.random()*pool.length)].id:null;
+}
+function draw(guarantee){
+  let pool=ALL().map((c,i)=>({c,i,r:rarity(c)}));
+  if(guarantee){const g=pool.filter(x=>x.r!=="normal");if(g.length)pool=g}
+  const w=pool.map(x=>x.r==="bias"?2:x.r==="brillante"?3:6),tot=w.reduce((a,b)=>a+b,0);
+  let r=Math.random()*tot,k=0;while(r>=w[k]){r-=w[k];k++}
+  const x=pool[k],isNew=!S.cards[x.c.f];
+  S.cards[x.c.f]=(S.cards[x.c.f]||0)+1;
+  S.recent=[x.c.f].concat(S.recent.filter(f=>f!==x.c.f)).slice(0,3);
+  return {...x,isNew};
+}
+function openAlbum(){
+  if(!canOpen()){toast(pendingAlbums()?"Ya abriste un álbum hoy. Mañana te espera otro.":"Aún no hay álbum. Cada "+STEPS_PER_ALBUM+" pasos ganas uno.");return}
+  const sp=S.special>0;
+  if(sp)S.special--;else S.albums--;
+  S.day.opened++;
+  const a=draw(sp),b=draw(false);
+  save();confetti();
+  ui.reveal={a,b,bias:[a,b].some(x=>x.r==="bias")};
+  openPanel("album");
+}
+function exchange(){
+  if(dupes()<3)return;
+  let left=3;
+  ALL().sort((a,b)=>(S.cards[b.f]||0)-(S.cards[a.f]||0)).forEach(c=>{
+    while(left>0&&(S.cards[c.f]||0)>1){S.cards[c.f]--;left--}});
+  S.albums++;save();render();toast("Cambiadas 3 repetidas por un álbum nuevo.");
+}
+
+/* =====================================================================
+   VISTAS
+   ===================================================================== */
+const ICON={
+  disc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg>',
+  binder:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M12 3v18M4 12h16"/></svg>',
+  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  dots:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>',
+  lock:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
+  chev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',
+  plus:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  person:'<svg width="34" height="48" viewBox="0 0 40 56" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="20" cy="16" r="9"/><path d="M4 54c0-11 7-18 16-18s16 7 16 18"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>',
+  tick:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8a2 2 0 0 0 0 8v2h16v-2a2 2 0 0 1 0-8V6H4zM12 6v12"/></svg>'
+};
+function photo(c,i){
+  return '<img src="'+esc(c.url||PC_DIR+c.f)+'" alt="Photocard de '+esc(cardName(c,i))+'" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{className:\'fallback\',textContent:\'M\'}))">';
+}
+function pcHTML(c,i,extra){
+  const r=rarity(c);
+  return '<button class="pc" data-act="card" data-i="'+i+'" aria-label="Ver '+esc(cardName(c,i))+'"><div class="fr '+r+'"><div class="ph2">'+photo(c,i)+'</div></div>'+
+    '<span class="nm">'+esc(cardName(c,i))+'</span><span class="rr '+r+'">'+(extra||(RLABEL[r]+(c.custom?" · MÍA":"")))+'</span></button>';
+}
+
+/* ---------- Pantalla Hoy ---------- */
+function homeHTML(){
+  rollDay();
+  const n=steps(),ei=eraIndex(n),E=ERAS[ei],NX=ERAS[ei+1],w=weekNow();
+  const span=NX?NX.at-E.at:15,lit=NX?Math.round((n-E.at)/span*15):15;
+  const sticks=Array.from({length:15},(_,i)=>'<i class="stick'+(i<lit?" on":"")+'"></i>').join("");
+  const parts=E.name.split("-");
+  const eraName=parts.length>1?esc(parts[0])+'-<span>'+esc(parts.slice(1).join("-"))+'</span>':'<span>'+esc(E.name)+'</span>';
+  const t=MISSIONS.find(m=>m.id===todayId);
+  const pend=pendingAlbums();
+  const stripTxt=S.day.rewards>=DAILY_REWARDS?"Hoy ya tienes todas las recompensas. Puedes seguir si quieres."
+    :(STEPS_PER_ALBUM-S.prog)+" paso"+(STEPS_PER_ALBUM-S.prog>1?"s":"")+" más y ganas un álbum";
+  return `
+  <header class="top"><div class="brand">MISIÓN STAY</div>
+    <button class="ib" data-act="p:mas" aria-label="Más opciones">${ICON.dots}</button></header>
+  <section class="era">
+    <div class="kick">Semana ${w+1} · Era ${String(ei+1).padStart(2,"0")}</div>
+    <h1>${eraName}</h1>
+    <div class="sticks" aria-hidden="true">${sticks}</div>
+    <p class="muted" style="margin:8px 0 0;font-size:13px">${NX?"Te faltan "+(NX.at-n)+" paso"+(NX.at-n>1?"s":"")+" para la era "+esc(NX.name):esc(E.sub)}</p>
+  </section>
+  <section class="today" aria-labelledby="hoyT">
+    <div class="row"><span class="k" id="hoyT">TU MISIÓN DE HOY</span>${t?'<span class="chip">~'+t.min+' min</span>':""}</div>
+    ${t?`<p class="m">${esc(t.text)}</p><p class="meta">Semana ${t.week+1} · ${PISTAS[t.p]}</p>
+      <button class="big" data-act="doneToday">${ICON.check}Hecha</button>
+      <div class="links"><button class="lk" data-act="other">Otra misión</button><button class="lk" data-act="rest">Hoy descanso</button></div>`
+     :`<p class="m">Has hecho todas las misiones abiertas.</p><p class="meta">El próximo mini álbum llega en ${daysToNext()} días.</p>
+      <div class="links"><button class="lk" data-act="rest">Hoy descanso</button></div>`}
+  </section>
+  <div class="strip"><div class="dots" aria-hidden="true">${[0,1,2].map(i=>'<i class="'+(i<S.prog?"on":"")+'"></i>').join("")}</div><span>${stripTxt}</span></div>
+  <button class="no" data-act="p:ensayo">¿Hoy llegó un «no» o un silencio?</button>
+  <nav class="dock" aria-label="Accesos">
+    <button class="dk ${pend?"hot":""}" data-act="openalbum">${ICON.disc}Álbum${pend?'<span class="bd">'+pend+'</span>':""}</button>
+    <button class="dk" data-act="p:binder">${ICON.binder}Binder</button>
+    <button class="dk" data-act="p:missions">${ICON.list}Misiones</button>
+    <button class="dk" data-act="p:mas">${ICON.menu}Más</button>
+  </nav>`;
+}
+
+/* ---------- Paneles ---------- */
+const head=(t,back)=>`<div class="ph">${back?`<button class="ib" data-act="back" aria-label="Volver">${ICON.back}</button>`:""}<h2 id="pT">${t}</h2><button class="ib" data-act="close" aria-label="Cerrar">${ICON.close}</button></div>`;
+const row=(act,ic,name,sub,bd,hot)=>`<li><button class="rowb" data-act="${act}"><span class="ic">${ic}</span><span class="tx">${name}<small>${sub}</small></span>${bd!==""?'<span class="bg '+(hot?"hot":"")+'">'+bd+'</span>':""}${ICON.chev}</button></li>`;
+
+const PANELS={
+  welcome(){const L=ERAS[0].letter;return{cls:"dialog",html:`<div class="dlg"><div class="stk" aria-hidden="true"></div><h2 id="pT">${esc(L.t)}</h2><p>${esc(L.m)}</p><p><button class="btn" data-act="start" style="margin-top:12px">Empezar</button></p></div>`}},
+
+  mas(){
+    const ei=eraIndex(steps()),free=COUPONS.filter((c,i)=>ei>=c.era&&!S.coupons[i]).length;
+    const th=document.body.dataset.theme;
+    const pills=[["meovv","MEOVV"],["skz","Stray Kids"],["plata","Plata"]].filter(([k])=>k!=="plata"||themeOk("plata")).map(([k,l])=>
+      `<button class="pill" style="flex:1" data-act="theme" data-t="${k}" aria-pressed="${th===k}" ${themeOk(k)?"":'disabled title="Se desbloquea con 5 pasos"'}>${l}</button>`).join("");
+    return{cls:"sheet",html:head("MÁS")+`<div class="pbody"><ul class="list">
+      ${row("p:tracks",ICON.disc,"Álbum digital & música",TRACKS.filter(t=>t.ok()).length+" de 8 tracks desbloqueados",TRACKS.filter(t=>t.ok()).length+"/8")}
+      ${row("p:letters",ICON.mail,"Cartas",(ei+1)+" de "+ERAS.length+" abiertas","")}
+      ${row("p:coupons",ICON.tick,"Cupones","Premios reales para canjear",free?free:"",free>0)}
+      ${row("p:calendar",ICON.cal,"Calendario","Semana "+(weekNow()+1)+" de 12","")}
+    </ul>
+    <div class="sect"><div class="kick">Tema</div><div class="row" style="display:flex;gap:8px;margin-top:10px">${pills}</div>
+      ${themeOk("skz")?"":'<p class="muted" style="font-size:13px;margin:8px 0 0">Stray Kids se desbloquea con 5 pasos.</p>'}</div></div>
+    <div class="pfoot"><button class="txt" data-act="reset">Empezar de cero</button><p class="muted" style="margin:0;text-align:center;font-size:12px">Tu progreso se guarda solo en este navegador. Empezaste el ${new Date(S.start).toLocaleDateString("es-ES",{day:"numeric",month:"long"})}.</p></div>`}
+  },
+
+  missions(){
+    const w=weekNow(),sel=Math.min(ui.week,w);
+    const tabs=WEEKS.map((x,i)=>`<button class="pill" role="tab" aria-selected="${i===sel}" data-act="week" data-w="${i}" ${i>w?"disabled":""}>S${i+1}</button>`).join("");
+    const ms=MISSIONS.filter(m=>m.week===sel),d=ms.filter(m=>S.done[m.id]).length;
+    return{cls:"sheet",html:head("MISIONES")+`<div class="tabs" role="tablist" aria-label="Semanas">${tabs}</div>
+      <div class="pbody"><div class="sect"><div class="kick">Semana ${sel+1} · ${esc(WEEKS[sel].t)}</div>
+        <div class="muted" style="font-size:13px">${d} de ${ms.length} hechas. Haz las que quieras, nada caduca.</div></div>
+      <div>${ms.map(m=>`<label class="mrow ${S.done[m.id]?"on":""}"><input type="checkbox" class="mchk" data-id="${m.id}" ${S.done[m.id]?"checked":""}><span class="t">${esc(m.text)}<small class="muted" style="display:block;font-size:11px">${PISTAS[m.p]}</small></span><span class="mn">${m.min} min</span></label>`).join("")}</div></div>
+      <div class="pfoot"><button class="btn ghost" data-act="close">Listo</button></div>`}
+  },
+
+  binder(){
+    const n=owned(),dp=dupes(),tab=ui.tab;
+    const grid=tab==="meovv"
+      ?'<div class="pcgrid">'+ALL().map((c,i)=>S.cards[c.f]
+        ?pcHTML(c,i,RLABEL[rarity(c)]+(S.cards[c.f]>1?" · x"+S.cards[c.f]:"")+(c.custom?" · MÍA":""))
+        :'<div class="pc miss" aria-label="Photocard que te falta"><div class="fr">'+ICON.person+'</div><span class="nm muted">Te falta</span></div>').join("")+'</div>'
+      :'<div style="text-align:center;padding:40px 0"><h2>Próximamente</h2><p class="muted">Las photocards de Stray Kids llegarán en una actualización.</p></div>';
+    return{cls:"sheet",html:head(`BINDER <span class="muted" style="font-size:20px">${n} / ${ALL().length}</span>`)+`
+      <div class="tabs" role="tablist" aria-label="Grupo"><button class="pill" role="tab" aria-selected="${tab==="meovv"}" data-act="tab" data-t="meovv">MEOVV</button><button class="pill" role="tab" aria-selected="${tab==="skz"}" data-act="tab" data-t="skz">Stray Kids</button></div>
+      <div class="pbody"><p class="muted" style="font-size:13px;margin:8px 0 12px">${tab==="meovv"?(ownedBase()===PHOTOCARDS.length?"¡Set completo! Has desbloqueado el tema Plata.":"Set MEOVV: "+ownedBase()+" de "+PHOTOCARDS.length+". Toca una carta para girarla o ponerle nombre."):""}</p>${grid}</div>
+      ${tab==="meovv"?`<div class="pfoot"><button class="btn" data-act="addimg">${ICON.plus}Añadir mi photocard</button>
+        <button class="txt" data-act="exchange" ${dp<3?"disabled":""}>Cambiar 3 repetidas por un álbum${dp?" ("+dp+" repetida"+(dp>1?"s":"")+")":""}</button></div>`:""}`}
+  },
+
+  name(){return{cls:"dialog",html:`<div class="dlg"><h2 id="pT">Ponle nombre</h2>
+    <img class="thumb" src="${esc(ui.pendingImg||"")}" alt="Vista previa de la photocard">
+    <input id="upName" class="field" type="text" maxlength="30" placeholder="Ej.: Gawon" aria-label="Nombre de la photocard">
+    <p style="margin-top:16px"><button class="btn" data-act="savecard">Guardar</button></p>
+    <button class="txt" data-act="p:binder">Cancelar</button></div>`}},
+
+  card(){
+    const c=ALL()[ui.card];if(!c)return PANELS.binder();
+    const i=ui.card,r=rarity(c),p=POWERS[i%POWERS.length],nm=cardName(c,i);
+    const face=ui.flip
+      ?`<div class="back"><div class="kick" style="color:var(--paper-muted)">${esc(p.k)}</div><h3>${esc(p.t)}</h3>
+        ${p.code?`<div class="code" id="pCode">${esc(p.code)}</div><button class="btn" data-act="copy" style="min-height:46px;font-size:15px;background:var(--paper-ink);color:var(--paper)">Copiar prompt</button>`:`<p style="margin:0">${esc(p.b)}</p>`}
+        ${r==="bias"?`<div style="border-top:1px dashed var(--paper-muted);padding-top:8px;font-family:var(--hand);font-size:17px">${esc(BIAS_MSG)}</div>`:""}</div>`
+      :`<div class="ph2">${photo(c,i)}</div>`;
+    return{cls:"dialog",html:`<div class="ph" style="padding-bottom:0"><button class="ib" data-act="back" aria-label="Volver">${ICON.back}</button><h2 id="pT" style="font-size:30px">${esc(nm)}</h2><button class="ib" data-act="close" aria-label="Cerrar">${ICON.close}</button></div>
+      <div class="pbody" style="text-align:center"><div class="rr ${r}" style="font-size:12px;font-weight:700;letter-spacing:.12em">MEOVV · ${RLABEL[r]}${S.cards[c.f]>1?" · x"+S.cards[c.f]:""}</div>
+      ${ui.rn?`<div style="margin-top:8px"><input id="rnName" class="field" type="text" maxlength="30" value="${esc(c.m||"")}" placeholder="¿Quién sale?" aria-label="Nombre de la photocard" style="margin-top:0"><button class="btn" data-act="savename" style="margin-top:10px;min-height:48px;font-size:15px">Guardar nombre</button></div>`:`<button class="txt" data-act="rename" style="width:auto;padding:0 10px">${c.m&&c.m.trim()?"Cambiar nombre":"Ponerle nombre"}</button>`}
+      <div class="bigcard fr ${r}">${face}</div>
+      <p><button class="btn ghost" data-act="flip" style="max-width:260px;margin:12px auto 0">${ui.flip?"Ver la foto":"Girar la carta"}</button></p>
+      ${c.custom?`<button class="txt" data-act="delcard" data-id="${esc(c.f)}">Quitar esta photocard</button>`:""}</div>`}
+  },
+
+  album(){
+    const R=ui.reveal;if(!R)return PANELS.mas();
+    const lab=x=>(x.isNew?"NUEVA · ":"REPETIDA · ")+RLABEL[x.r];
+    return{cls:"full",html:`<div class="ph" style="justify-content:flex-end;padding-bottom:0"><button class="ib" data-act="close" aria-label="Cerrar">${ICON.close}</button></div>
+      <div class="dlg" style="padding-top:0"><div class="spin" aria-hidden="true"><i></i></div><h2 id="pT">¡2 PHOTOCARDS!</h2>
+      <p class="muted" style="margin:6px 0 0;font-size:14px">Toca una carta para girarla</p>
+      <div class="reveal">${pcHTML(R.a.c,R.a.i,lab(R.a))}${pcHTML(R.b.c,R.b.i,lab(R.b))}</div>
+      ${R.bias?'<p style="color:#FFC857;font-size:14px">Ha salido tu bias. Gira la carta: hay un mensaje detrás.</p>':""}
+      <p><button class="btn" data-act="close" style="margin-top:12px">Guardar en el binder</button></p></div>`}
+  },
+
+  done(){
+    const I=ui.info||{},ei=I.era!=null?ERAS[I.era]:null;
+    const title=I.kind==="r"?"ENSAYO SUMADO":I.kind==="f"?"¡ENHORABUENA!":"¡PASO HECHO!";
+    const prog=I.capped?'<p class="muted">Hoy ya tienes todas las recompensas. Tu paso queda guardado.</p>'
+      :`<div class="dots" style="justify-content:center;margin-top:16px" aria-hidden="true">${[0,1,2].map(i=>'<i style="width:22px;height:22px" class="'+(I.won||i<S.prog?"on":"")+'"></i>').join("")}</div>
+        <p style="font-weight:700;color:var(--acc-text);margin-top:10px">${I.won?STEPS_PER_ALBUM+" de "+STEPS_PER_ALBUM+" · ¡Has ganado un álbum!":S.prog+" de "+STEPS_PER_ALBUM+" · "+(STEPS_PER_ALBUM-S.prog)+" paso"+(STEPS_PER_ALBUM-S.prog>1?"s":"")+" más y ganas un álbum"}</p>`;
+    const extra=(I.kind==="r"?`<p class="muted">${REH_MSGS[S.reh%REH_MSGS.length]}</p>`:"")
+      +(ei?`<div class="letter open" style="text-align:left"><div class="kick" style="color:var(--paper-muted)">Nueva era · ${esc(ei.name)}</div><h3>${esc(ei.letter.t)}</h3><p>${esc(ei.letter.m)}</p></div>`:"")
+      +(I.tracks&&I.tracks.length?I.tracks.map(i=>`<p style="color:var(--acc-text);font-weight:700">Track desbloqueado: «${esc(TRACKS[i].t)}»</p>`).join("")+'<p class="muted" style="font-size:13px">Te llevas un álbum especial.</p>':"");
+    const open=canOpen()&&(I.won||I.era!=null||(I.tracks&&I.tracks.length));
+    return{cls:"dialog",html:`<div class="dlg"><div class="stk" aria-hidden="true"></div><h2 id="pT">${title}</h2>${prog}${extra}
+      <p>${open?`<button class="btn" data-act="openalbum" style="margin-top:8px">Abrir álbum ahora</button><button class="txt" data-act="close">Luego</button>`:`<button class="btn" data-act="close" style="margin-top:8px">Seguir</button>`}</p></div>`}
+  },
+
+  ensayo(){return{cls:"dialog",html:`<div class="ph" style="padding-bottom:0;justify-content:flex-end"><button class="ib" data-act="close" aria-label="Cerrar">${ICON.close}</button></div>
+    <div class="dlg" style="padding-top:0"><div class="kick">Ensayos</div><h2 id="pT" style="font-size:38px">UN «NO» TAMBIÉN SUMA</h2>
+    <p>Los grupos que debutan ensayan muchísimo más de lo que se ve. Cada silencio o rechazo es un ensayo más, y cuenta como un paso.</p>
+    <p><button class="btn" data-act="reh" style="margin-top:8px">Sumarlo como paso</button></p>
+    <p class="muted" style="font-size:13px">Tienes ${S.reh} ensayo${S.reh===1?"":"s"} registrado${S.reh===1?"":"s"}</p></div>`}},
+
+  rest(){return{cls:"dialog",html:`<div class="ph" style="padding-bottom:0;justify-content:flex-end"><button class="ib" data-act="close" aria-label="Cerrar">${ICON.close}</button></div>
+    <div class="dlg" style="padding-top:0"><h2 id="pT">DESCANSO APROBADO</h2><p>${esc(ui.restMsg||REST_MSGS[0])}</p><p><button class="btn" data-act="close" style="margin-top:8px">Volver cuando quiera</button></p></div>`}},
+
+  letters(){
+    const ei=eraIndex(steps());
+    return{cls:"sheet",html:head("CARTAS",1)+`<div class="pbody">${ERAS.map((e,i)=>i<=ei
+      ?`<div class="letter open"><h3>${esc(e.letter.t)}</h3><p>${esc(e.letter.m)}</p></div>`
+      :`<div class="letter"><h3>${esc(e.name)}</h3><p class="muted">Se abre con ${e.at} pasos.</p></div>`).join("")}</div>`}
+  },
+
+  coupons(){
+    const ei=eraIndex(steps());
+    return{cls:"sheet",html:head("CUPONES",1)+`<div class="pbody"><p class="muted" style="margin:6px 0 0">Premios reales. Márcalos cuando los uses.</p>${COUPONS.map((c,i)=>{const un=ei>=c.era,us=!!S.coupons[i];
+      return `<div class="coupon ${!un?"lock":us?"used":""}"><span>${un?esc(c.t):"Se abre en la era "+esc(ERAS[c.era].name)}</span>${un?`<button class="btn ghost" data-act="coupon" data-i="${i}">${us?"Deshacer":"Canjear"}</button>`:""}</div>`}).join("")}</div>`}
+  },
+
+  calendar(){
+    const w=weekNow();
+    return{cls:"sheet",html:head("CALENDARIO",1)+`<div class="pbody"><p class="muted" style="margin:6px 0 0">Un mini álbum nuevo cada 7 días. Toca una semana abierta para ver sus misiones.</p><div class="weeks">${WEEKS.map((x,i)=>{
+      const cls=i<w?"done":i===w?"now":"";
+      return `<button class="week ${cls}" ${i>w?"disabled":'data-act="gow" data-w="'+i+'"'}><span>SEMANA ${i+1}${i<w?" · ABIERTA":i===w?" · AHORA":""}</span><b>${i>w?"Se abre en "+(daysToNext()+(i-w-1)*7)+" días":esc(x.t)}</b></button>`}).join("")}</div></div>`}
+  },
+
+  tracks(){
+    const on=TRACKS.map(t=>t.ok()),mus=MUSIC[grp()];
+    const np=nowKey&&nowKey.startsWith(grp()+":")?+nowKey.split(":")[1]:-1;
+    return{cls:"sheet",html:head("ÁLBUM DIGITAL",1)+`<div class="pbody">
+      <p class="muted" style="margin:6px 0 4px;font-size:14px">Cada track es un hito tuyo. Se desbloquea solo y te da un álbum especial. Si tienes la canción en un archivo de audio, añádela y suena aquí sin internet (se guarda solo en este navegador).</p>
+      ${np>=0?`<div class="now" role="status"><span>Sonando: <b>${esc(AUDIO[nowKey]||mus[np][0])}</b></span><button class="play" style="margin-left:auto" data-act="play" data-i="${np}" aria-label="Pausar">${ICON.pause}</button></div>`:""}
+      <ol class="list">${TRACKS.map((t,i)=>{
+        const key=grp()+":"+i,has=!!AUDIO[key],playing=nowKey===key;
+        return `<li class="trk ${on[i]?"":"lock"}"><span class="n">${String(i+1).padStart(2,"0")}</span>
+          <div style="flex:1;min-width:0"><div class="tt">${esc(t.t)}</div><small>${on[i]?(has?"Tu archivo: "+esc(AUDIO[key]):"Suena: "+esc(mus[i][0])):"Se desbloquea cuando: "+esc(t.c.charAt(0).toLowerCase()+t.c.slice(1))}</small></div>
+          ${on[i]?(has
+            ?`<button class="mini" data-act="delaud" data-i="${i}">Quitar archivo</button><button class="play" data-act="play" data-i="${i}" aria-label="${playing?"Pausar":"Reproducir"} ${esc(mus[i][0])}">${playing?ICON.pause:ICON.play}</button>`
+            :`<button class="mini" data-act="addaud" data-i="${i}">Añadir mi archivo</button><a class="play" href="${ytURL(mus[i][1])}" target="_blank" rel="noopener" aria-label="Escuchar ${esc(mus[i][0])} en YouTube">${ICON.play}</a>`)
+          :`<span class="lockic" aria-label="Bloqueado">${ICON.lock}</span>`}</li>`}).join("")}</ol>
+      ${S.fancall?"":'<button class="btn ghost" data-act="fancall" style="margin-top:14px">¡Me han llamado para una entrevista!</button>'}</div>`}
+  }
+};
+
+/* =====================================================================
+   RENDER, PANELES Y EVENTOS
+   ===================================================================== */
+let lastFocus=null;
+function render(){
+  const th=themeOk(S.theme)?S.theme:"meovv";
+  document.body.dataset.theme=th;
+  $("#app").innerHTML=homeHTML();
+  renderPanel();
+}
+function renderPanel(){
+  const ov=$("#ov"),pn=$("#panel");
+  if(!ui.panel){ov.classList.remove("show");document.body.classList.remove("lock");return}
+  const was=ov.classList.contains("show"),same=ui.last===ui.panel,old=pn.querySelector(".pbody"),top=old?old.scrollTop:0,tabs=pn.querySelector(".tabs"),tl=tabs?tabs.scrollLeft:0;
+  const p=PANELS[ui.panel]();
+  pn.className="panel "+p.cls;ov.dataset.k=p.cls;pn.innerHTML=p.html;
+  ov.classList.add("show");document.body.classList.add("lock");
+  if(same){const nb=pn.querySelector(".pbody");if(nb)nb.scrollTop=top;const nt=pn.querySelector(".tabs");if(nt)nt.scrollLeft=tl}
+  if(!was||!same)pn.focus();
+  ui.last=ui.panel;
+}
+function openPanel(name,opts){
+  if(!ui.panel)lastFocus=document.activeElement;
+  ui.panel=name;Object.assign(ui,opts||{});
+  render();
+}
+function closePanel(){
+  ui.panel=null;ui.last=null;
+  if(nowKey)stopAudio();
+  render();
+  if(lastFocus&&document.body.contains(lastFocus))lastFocus.focus();
+  else{const f=document.querySelector(".dock .dk");if(f)f.focus()}
+}
+const BACK={tracks:"mas",letters:"mas",coupons:"mas",calendar:"mas"};
+function goBack(){
+  if(ui.panel==="card"){openPanel(ui.from||"binder");return}
+  if(BACK[ui.panel])openPanel(BACK[ui.panel])
+  else closePanel();
+}
+
+document.addEventListener("click",e=>{
+  if(e.target.id==="ov"){if(ui.panel!=="welcome")closePanel();return}
+  const t=e.target.closest("[data-act]");if(!t)return;
+  const a=t.dataset.act,d=t.dataset;
+  if(a.startsWith("p:")){
+    const name=a.slice(2);
+    if(name==="missions")openPanel("missions",{week:weekNow()});else openPanel(name);return}
+  switch(a){
+    case "close":closePanel();break;
+    case "back":goBack();break;
+    case "start":S.welcomed=true;save();closePanel();break;
+    case "doneToday":if(todayId)stepDone("m",todayId,true,false);break;
+    case "other":pickToday();render();break;
+    case "rest":ui.restMsg=REST_MSGS[Math.floor(Math.random()*REST_MSGS.length)];openPanel("rest");break;
+    case "reh":stepDone("r",null,true,false);break;
+    case "openalbum":ui.reveal=null;openAlbum();break;
+    case "theme":if(themeOk(d.t)){S.theme=d.t;save();render()}break;
+    case "week":ui.week=+d.w;renderPanel();break;
+    case "gow":openPanel("missions",{week:+d.w});break;
+    case "tab":ui.tab=d.t;renderPanel();break;
+    case "card":ui.from=ui.panel==="album"?"album":"binder";openPanel("card",{card:+d.i,flip:false,rn:false});break;
+    case "rename":ui.rn=true;renderPanel();{const n=$("#rnName");if(n){n.focus();n.select()}}break;
+    case "savename":saveName();break;
+    case "flip":ui.flip=!ui.flip;renderPanel();break;
+    case "copy":{const txt=$("#pCode").textContent;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Prompt copiado.")).catch(()=>toast("No se pudo copiar; selecciónalo a mano."));break}
+    case "addimg":$("#upFile").value="";$("#upFile").click();break;
+    case "savecard":saveCustom();break;
+    case "delcard":if(confirm("¿Quitar esta photocard? Se borra de este navegador."))removeCustom(d.id);break;
+    case "exchange":exchange();break;
+    case "coupon":S.coupons[d.i]=!S.coupons[d.i];save();renderPanel();break;
+    case "addaud":ui.audIdx=+d.i;$("#audFile").value="";$("#audFile").click();break;
+    case "delaud":removeAudio(+d.i);break;
+    case "play":toggleAudio(+d.i);break;
+    case "fancall":S.fancall=true;{const af=after();render();ui.info=Object.assign({kind:"f"},af);openPanel("done")}break;
+    case "reset":if(confirm("¿Seguro que quieres empezar de cero? Se borra el progreso (tus fotos y canciones se quedan).")){localStorage.removeItem(KEY);S=fresh();S.welcomed=true;save();pickToday();closePanel()}break;
+  }
+});
+document.addEventListener("change",async e=>{
+  const t=e.target;
+  if(t.matches(".mchk")){stepDone("m",t.dataset.id,t.checked,true);return}
+  if(t.id==="upFile"&&t.files[0]){
+    try{ui.pendingImg=await shrink(t.files[0]);openPanel("name");const n=$("#upName");if(n)n.focus()}
+    catch(err){toast("No se pudo leer esa imagen.")}
+  }
+  if(t.id==="audFile"&&t.files[0]&&ui.audIdx!=null)addAudio(t.files[0],ui.audIdx);
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&ui.panel&&ui.panel!=="welcome")closePanel();
+  if(e.key==="Enter"&&e.target.id==="upName")saveCustom();
+  if(e.key==="Enter"&&e.target.id==="rnName")saveName();
+});
+
+rollDay();pickToday();save();
+if(!S.welcomed){ui.panel="welcome";lastFocus=null}
+render();
+/* Fotos y canciones propias: se cargan después, sin bloquear la pantalla */
+(async()=>{
+  try{CUSTOM=(await DB.all("cards"))||[]}catch(e){CUSTOM=[]}
+  try{(await DB.all("audio")||[]).forEach(a=>{AUDIO[a.id]=a.name})}catch(e){}
+  if(CUSTOM.length||Object.keys(AUDIO).length)render();
+})();
+</script>
+</body>
+</html>
